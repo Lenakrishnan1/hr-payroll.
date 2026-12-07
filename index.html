@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apollo Hospital | HR Payroll Pro</title>
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--bg:#f3f6fb;--ink:#182538;--muted:#68778b;--line:#e4eaf2;--green:#16845b;--red:#c24141}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,system-ui,Segoe UI,Arial;color:var(--ink)}
+.app{display:flex;min-height:100vh}.sidebar{width:235px;background:var(--navy);color:#fff;padding:24px 16px;flex-shrink:0}
+.brand{font-size:18px;font-weight:800;letter-spacing:.2px;margin:0 8px 4px}.subbrand{color:#a9bad0;font-size:11px;margin:0 8px 26px}
+.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d3deec;text-align:left;padding:12px;border-radius:9px;cursor:pointer;font:inherit}.nav button.active,.nav button:hover{background:#263d5d;color:#fff}
+.sidebar-foot{font-size:11px;color:#a9bad0;margin:28px 8px}
+.main{flex:1;min-width:0}.top{background:#fff;border-bottom:1px solid var(--line);padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.top h1{font-size:19px;margin:0}.top p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.user{font-size:12px;color:var(--muted);background:#f1f5fb;padding:8px 12px;border-radius:20px}
+.content{padding:25px 28px;max-width:1400px;margin:auto}.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 2px 8px #1c355408}
+.kpi small{color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:26px;margin:7px 0 1px}.kpi span{font-size:11px;color:var(--green)}
+.panel{margin-top:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.panel h2{font-size:15px;margin:0}
+.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+input,select{border:1px solid #d8e0eb;border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+input[type=search]{min-width:220px}.btn{border:0;border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font:600 13px inherit;cursor:pointer}.btn.secondary{background:#eaf0fb;color:#234b91}.btn.dark{background:var(--navy)}.btn:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:650;background:#fbfcfe}td strong{font-size:12px}
+.table-wrap{overflow:auto}.pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;background:#edf3ff;color:#2857a6}.pill.green{background:#e6f6ef;color:#14764f}.pill.red{background:#ffeded;color:#a83232}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field select{width:100%}
+.notice{background:#fff8e7;border:1px solid #f4dfaa;color:#765a18;padding:11px 13px;border-radius:9px;font-size:12px;margin:12px 0}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.slip{max-width:720px;margin:0 auto;border:1px solid var(--line);padding:25px;background:#fff;border-radius:12px}
+.slip h2{margin:0}.slip .sliphead{display:flex;justify-content:space-between;border-bottom:2px solid var(--navy);padding-bottom:15px;margin-bottom:15px}
+.slipgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.sliprow{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.sidebar{width:190px}.grid{grid-template-columns:repeat(2,1fr)}.content{padding:18px}}
+@media(max-width:620px){.app{display:block}.sidebar{width:100%;padding:12px}.brand{margin-bottom:0}.subbrand{margin-bottom:10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px}.sidebar-foot{display:none}.top{padding:14px}.content{padding:14px}.grid{gap:9px}.kpi strong{font-size:21px}.formgrid{grid-template-columns:1fr 1fr}.user{display:none}}
+@media print{.sidebar,.top,.no-print{display:none!important}.main{width:100%}.content{padding:0}.page{display:none!important}#payslip.page.active{display:block!important}.slip{border:0;max-width:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">APOLLO <span style="color:#75a8ff">HR</span></div>
+  <div class="subbrand">HOSPITAL • PAYROLL MANAGEMENT</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+    <button data-page="employees">♙ &nbsp; Employees</button>
+    <button data-page="attendance">◷ &nbsp; Attendance</button>
+    <button data-page="payroll">₹ &nbsp; Payroll</button>
+    <button data-page="payslip">▤ &nbsp; Payslip</button>
+    <button data-page="reports">▥ &nbsp; Reports</button>
+  </nav>
+  <div class="sidebar-foot">Learning Edition v1.0<br>Demo data is stored in this browser.</div>
+</aside>
+<main class="main">
+<header class="top"><div><h1 id="pageTitle">HR Dashboard</h1><p>Apollo Hospital · HR & Payroll workspace</p></div><div class="user">● HR Administrator &nbsp; | &nbsp; Demo</div></header>
+<div class="content">
+<section id="dashboard" class="page active">
+  <div class="grid">
+    <div class="card kpi"><small>Total Employees</small><strong id="kEmployees">100</strong><span>Active demo workforce</span></div>
+    <div class="card kpi"><small>Present Today</small><strong id="kPresent">0</strong><span>Based on attendance entries</span></div>
+    <div class="card kpi"><small>On Leave / Absent</small><strong id="kAbsent">0</strong><span>Based on attendance entries</span></div>
+    <div class="card kpi"><small>Estimated Monthly Gross</small><strong id="kGross">₹0</strong><span>Current employee salary setup</span></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h2>Quick actions</h2></div><div class="toolbar">
+    <button class="btn" onclick="showPage('employees')">＋ Add employee</button>
+    <button class="btn secondary" onclick="showPage('attendance')">Mark attendance</button>
+    <button class="btn secondary" onclick="showPage('payroll')">Process payroll</button>
+  </div><p class="muted">Start by reviewing the employee list, then record attendance and calculate a sample monthly payroll.</p></div>
+  <div class="panel"><div class="panel-head"><h2>Recent employees</h2><span class="muted">Sample records</span></div><div class="table-wrap"><table><thead><tr><th>Employee ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Monthly Gross</th></tr></thead><tbody id="recentEmployees"></tbody></table></div></div>
+</section>
+<section id="employees" class="page">
+  <div class="panel">
+    <div class="panel-head"><h2>Employee directory</h2><button class="btn" onclick="document.getElementById('employeeForm').hidden=!document.getElementById('employeeForm').hidden">＋ Add employee</button></div>
+    <form id="employeeForm" hidden>
+      <div class="formgrid">
+        <div class="field"><label>Employee name</label><input id="eName" required placeholder="Full name"></div>
+        <div class="field"><label>Department</label><select id="eDept"><option>Nursing</option><option>Medical</option><option>Administration</option><option>Accounts</option><option>Pharmacy</option><option>Laboratory</option><option>Housekeeping</option><option>Security</option><option>HR</option></select></div>
+        <div class="field"><label>Designation</label><input id="eRole" required placeholder="e.g. Staff Nurse"></div>
+        <div class="field"><label>Basic salary (₹)</label><input id="eBasic" type="number" min="0" value="15000" required></div>
+        <div class="field"><label>HRA (₹)</label><input id="eHra" type="number" min="0" value="5000" required></div>
+        <div class="field"><label>Other allowances (₹)</label><input id="eAllow" type="number" min="0" value="3000" required></div>
+      </div><div class="toolbar" style="margin-top:12px"><button class="btn" type="submit">Save employee</button><button class="btn secondary" type="button" onclick="document.getElementById('employeeForm').hidden=true">Cancel</button></div>
+    </form>
+    <div class="toolbar"><input type="search" id="employeeSearch" placeholder="Search name, ID or department…"><span class="muted" id="employeeCount"></span></div>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Employee</th><th>Department</th><th>Designation</th><th>Basic</th><th>HRA</th><th>Other</th><th>Gross</th></tr></thead><tbody id="employeeRows"></tbody></table></div>
+  </div>
+</section>
+<section id="attendance" class="page">
+  <div class="panel">
+    <div class="panel-head"><h2>Daily attendance</h2><input type="date" id="attDate"></div>
+    <div class="notice">Demo workflow: choose a status for each employee and click Save attendance. Attendance is saved locally in this browser.</div>
+    <div class="toolbar"><input type="search" id="attSearch" placeholder="Search employee…"><button class="btn" onclick="saveAttendance()">Save attendance</button><button class="btn secondary" onclick="markAll('Present')">Mark all present</button></div>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Employee</th><th>Department</th><th>Status</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+  </div>
+</section>
+<section id="payroll" class="page">
+  <div class="panel">
+    <div class="panel-head"><h2>Monthly payroll processing</h2><input type="month" id="payMonth"></div>
+    <div class="notice">Training calculation only. PF is modelled as 12% of basic; ESI as 0.75% of gross when gross is ₹21,000 or below. Professional tax is a configurable demo deduction. Actual statutory applicability, wage ceilings, state slabs, exemptions and current rules must be verified before real payroll use.</div>
+    <div class="toolbar"><button class="btn" onclick="processPayroll()">Calculate payroll</button><button class="btn secondary" onclick="downloadPayroll()">Export CSV</button></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card kpi"><small>Gross payroll</small><strong id="pGross">₹0</strong></div>
+      <div class="card kpi"><small>Total deductions</small><strong id="pDeduct">₹0</strong></div>
+      <div class="card kpi"><small>Net payroll</small><strong id="pNet">₹0</strong></div>
+    </div>
+    <div class="table-wrap" style="margin-top:15px"><table><thead><tr><th>ID</th><th>Employee</th><th>Gross</th><th>PF</th><th>ESI</th><th>PT (demo)</th><th>Net pay</th></tr></thead><tbody id="payrollRows"><tr><td colspan="7" class="empty">Choose a month and calculate payroll.</td></tr></tbody></table></div>
+  </div>
+</section>
+<section id="payslip" class="page">
+  <div class="panel no-print"><div class="panel-head"><h2>Generate payslip</h2></div><div class="toolbar"><select id="slipEmployee"></select><input type="month" id="slipMonth"><button class="btn" onclick="makeSlip()">Generate payslip</button><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div></div>
+  <div id="slipOutput" class="slip"><div class="empty">Select an employee and month, then generate a payslip.</div></div>
+</section>
+<section id="reports" class="page">
+  <div class="panel"><div class="panel-head"><h2>HR reports</h2></div><p>Export the employee master or calculated payroll for your practice records.</p><div class="toolbar"><button class="btn" onclick="downloadEmployees()">Export employee master CSV</button><button class="btn secondary" onclick="downloadPayroll()">Export payroll CSV</button></div><div class="notice">This prototype uses browser localStorage. Clearing browser data may erase your demo records. No cloud backup or multi-user access is enabled.</div></div>
+</section>
+</div></main></div>
+<script>
+const money=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
+const fmt=n=>Math.round(Number(n)||0);
+let employees=JSON.parse(localStorage.getItem('apolloEmployees')||'null');
+if(!employees){const depts=['Nursing','Medical','Administration','Accounts','Pharmacy','Laboratory','Housekeeping','Security','HR'];const roles=['Staff Nurse','Medical Officer','Admin Executive','Accountant','Pharmacist','Lab Technician','Support Staff','Security Officer','HR Executive'];employees=Array.from({length:100},(_,i)=>({id:'AP'+String(i+1).padStart(3,'0'),name:['Aarav Kumar','Priya S','Rahul Raj','Divya M','Arun Kumar','Meena R','Karthik S','Anitha P','Vijay K','Sneha R'][i%10]+' '+(i>=10?Math.floor(i/10):''),dept:depts[i%9],role:roles[i%9],basic:[15000,18000,22000,25000,12000][i%5],hra:[5000,6000,7000,8000,4000][i%5],allow:[3000,3500,4000,4500,2500][i%5]}));saveEmployees();}
+let payroll=[];
+function saveEmployees(){localStorage.setItem('apolloEmployees',JSON.stringify(employees))}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent=({dashboard:'HR Dashboard',employees:'Employee Management',attendance:'Attendance Management',payroll:'Payroll Processing',payslip:'Employee Payslip',reports:'HR Reports'})[id];if(id==='payslip')fillSlipEmployees()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function gross(e){return fmt(e.basic)+fmt(e.hra)+fmt(e.allow)}
+function render(){
+ document.getElementById('kEmployees').textContent=employees.length;
+ const date=document.getElementById('attDate').value||new Date().toISOString().slice(0,10),att=JSON.parse(localStorage.getItem('apolloAttendance')||'{}')[date]||{};
+ document.getElementById('kPresent').textContent=Object.values(att).filter(x=>x==='Present').length;
+ document.getElementById('kAbsent').textContent=Object.values(att).filter(x=>x==='Absent'||x==='Leave').length;
+ document.getElementById('kGross').textContent=money(employees.reduce((s,e)=>s+gross(e),0));
+ document.getElementById('recentEmployees').innerHTML=employees.slice(0,5).map(e=>`<tr><td>${e.id}</td><td><strong>${esc(e.name)}</strong></td><td>${e.dept}</td><td>${esc(e.role)}</td><td>${money(gross(e))}</td></tr>`).join('');
+ renderEmployees();renderAttendance();fillSlipEmployees();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderEmployees(){const q=(document.getElementById('employeeSearch').value||'').toLowerCase();const list=employees.filter(e=>[e.id,e.name,e.dept,e.role].join(' ').toLowerCase().includes(q));document.getElementById('employeeCount').textContent=`${list.length} of ${employees.length} employees`;document.getElementById('employeeRows').innerHTML=list.map(e=>`<tr><td>${e.id}</td><td><strong>${esc(e.name)}</strong></td><td>${e.dept}</td><td>${esc(e.role)}</td><td>${money(e.basic)}</td><td>${money(e.hra)}</td><td>${money(e.allow)}</td><td><strong>${money(gross(e))}</strong></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No employees found.</td></tr>'}
+document.getElementById('employeeSearch').addEventListener('input',renderEmployees);
+document.getElementById('employeeForm').addEventListener('submit',e=>{e.preventDefault();const id='AP'+String(Math.max(0,...employees.map(x=>Number(x.id.slice(2))||0))+1).padStart(3,'0');employees.push({id,name:document.getElementById('eName').value.trim(),dept:document.getElementById('eDept').value,role:document.getElementById('eRole').value.trim(),basic:+document.getElementById('eBasic').value,hra:+document.getElementById('eHra').value,allow:+document.getElementById('eAllow').value});saveEmployees();e.target.reset();e.target.hidden=true;render();alert('Employee added: '+id)});
+document.getElementById('attDate').value=new Date().toISOString().slice(0,10);
+function attendanceData(){return JSON.parse(localStorage.getItem('apolloAttendance')||'{}')}
+function renderAttendance(){const date=document.getElementById('attDate').value,all=attendanceData(),saved=all[date]||{},q=(document.getElementById('attSearch').value||'').toLowerCase();document.getElementById('attendanceRows').innerHTML=employees.filter(e=>(e.id+' '+e.name+' '+e.dept).toLowerCase().includes(q)).map(e=>`<tr><td>${e.id}</td><td>${esc(e.name)}</td><td>${e.dept}</td><td><select data-att="${e.id}"><option ${(!saved[e.id]||saved[e.id]==='Present')?'selected':''}>Present</option><option ${saved[e.id]==='Absent'?'selected':''}>Absent</option><option ${saved[e.id]==='Leave'?'selected':''}>Leave</option><option ${saved[e.id]==='Half Day'?'selected':''}>Half Day</option></select></td></tr>`).join('')}
+function saveAttendance(){const date=document.getElementById('attDate').value,all=attendanceData();all[date]=all[date]||{};document.querySelectorAll('[data-att]').forEach(s=>all[date][s.dataset.att]=s.value);localStorage.setItem('apolloAttendance',JSON.stringify(all));render();alert('Attendance saved for '+date)}
+function markAll(status){document.querySelectorAll('[data-att]').forEach(s=>s.value=status)}
+document.getElementById('attDate').addEventListener('change',()=>{renderAttendance();render()});document.getElementById('attSearch').addEventListener('input',renderAttendance);
+document.getElementById('payMonth').value=new Date().toISOString().slice(0,7);document.getElementById('slipMonth').value=new Date().toISOString().slice(0,7);
+function calculate(e){const g=gross(e),pf=Math.round(e.basic*.12),esi=g<=21000?Math.round(g*.0075):0,pt=g>15000?200:0;return {gross:g,pf,esi,pt,net:g-pf-esi-pt}}
+function processPayroll(){payroll=employees.map(e=>({employee:e,...calculate(e)}));const totals=payroll.reduce((a,p)=>({gross:a.gross+p.gross,ded:a.ded+p.pf+p.esi+p.pt,net:a.net+p.net}),{gross:0,ded:0,net:0});document.getElementById('pGross').textContent=money(totals.gross);document.getElementById('pDeduct').textContent=money(totals.ded);document.getElementById('pNet').textContent=money(totals.net);document.getElementById('payrollRows').innerHTML=payroll.map(p=>`<tr><td>${p.employee.id}</td><td>${esc(p.employee.name)}</td><td>${money(p.gross)}</td><td>${money(p.pf)}</td><td>${money(p.esi)}</td><td>${money(p.pt)}</td><td><strong>${money(p.net)}</strong></td></tr>`).join('');localStorage.setItem('apolloLastPayroll',JSON.stringify({month:document.getElementById('payMonth').value,rows:payroll.map(p=>({id:p.employee.id,name:p.employee.name,...p}))}));}
+function fillSlipEmployees(){const s=document.getElementById('slipEmployee');if(!s)return;const val=s.value;s.innerHTML=employees.map(e=>`<option value="${e.id}">${e.id} – ${esc(e.name)}</option>`).join('');if(employees.some(e=>e.id===val))s.value=val}
+function makeSlip(){const e=employees.find(x=>x.id===document.getElementById('slipEmployee').value);if(!e)return;const c=calculate(e),month=document.getElementById('slipMonth').value;document.getElementById('slipOutput').innerHTML=`<div class="sliphead"><div><h2>APOLLO HOSPITAL</h2><div class="muted">Employee Salary Slip · Learning Demo</div></div><div style="text-align:right"><strong>${month}</strong><div class="muted">PAYSLIP</div></div></div><div class="slipgrid"><div><span class="muted">Employee</span><br><strong>${esc(e.name)}</strong></div><div><span class="muted">Employee ID</span><br><strong>${e.id}</strong></div><div><span class="muted">Department</span><br><strong>${e.dept}</strong></div><div><span class="muted">Designation</span><br><strong>${esc(e.role)}</strong></div></div><h3>Earnings</h3>${[['Basic Salary',e.basic],['HRA',e.hra],['Other Allowances',e.allow],['Gross Earnings',c.gross]].map(x=>`<div class="sliprow"><span>${x[0]}</span><strong>${money(x[1])}</strong></div>`).join('')}<h3 style="margin-top:20px">Deductions</h3>${[['Provident Fund (demo)',c.pf],['ESI (demo)',c.esi],['Professional Tax (demo)',c.pt]].map(x=>`<div class="sliprow"><span>${x[0]}</span><strong>${money(x[1])}</strong></div>`).join('')}<div class="sliprow" style="font-size:17px;border-top:2px solid var(--navy);margin-top:12px"><strong>Net Pay</strong><strong>${money(c.net)}</strong></div><p class="muted" style="font-size:10px;margin-top:22px">Computer-generated training payslip. Not valid for actual salary disbursement or statutory filing.</p>`}
+function csvDownload(name,rows){const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function downloadEmployees(){csvDownload('apollo_employee_master.csv',[['Employee ID','Name','Department','Designation','Basic','HRA','Other Allowances','Gross'],...employees.map(e=>[e.id,e.name,e.dept,e.role,e.basic,e.hra,e.allow,gross(e)])])}
+function downloadPayroll(){if(!payroll.length)processPayroll();csvDownload('apollo_payroll_'+(document.getElementById('payMonth').value||'month')+'.csv',[['Employee ID','Name','Gross','PF demo','ESI demo','PT demo','Net Pay'],...payroll.map(p=>[p.employee.id,p.employee.name,p.gross,p.pf,p.esi,p.pt,p.net])])}
+render();
+</script>
+</body></html>
